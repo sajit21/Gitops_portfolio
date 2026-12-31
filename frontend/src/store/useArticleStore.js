@@ -20,7 +20,7 @@ export const useArticleStore = create((set, get) => ({
        withCredentials: true
       });
 
-      // Add new article to existing array
+      // Add new article to existing array;
       const currentArticles = get().article;
       set({
         article: [result.data.articles, ...currentArticles], // <-- wrap single article in array
