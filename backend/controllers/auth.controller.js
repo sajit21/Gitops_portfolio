@@ -66,7 +66,6 @@ export const Signup = async (req, res) => {
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
-    console.log(email, password);
     if (!email || !password) {
       return res.status(400).json({ message: "All fields are required" });
     }
@@ -74,6 +73,7 @@ export const login = async (req, res) => {
     if (!user) {
       return res.status(400).json({ message: "user not found" });
     }
+    console.log(user)
     const validPassword = await bcrypt.compare(password, user.password);
     if (!validPassword)
       return res.status(400).json({ message: "invalid credentails" });
@@ -90,6 +90,7 @@ export const login = async (req, res) => {
 
     const { accessToken, refreshToken } = generateTokens(user.id);
     await storeRefreshToken(user.id, refreshToken);
+    console.log("hello")
     setCookies(res, accessToken, refreshToken);
 
     res.json({
