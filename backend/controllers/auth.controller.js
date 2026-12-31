@@ -9,6 +9,12 @@ import { PrismaClient } from "@prisma/client";
 //auth controller  here
 const prisma = new PrismaClient();
 
+// Browsers drop Secure cookies on plain HTTP (except localhost), so set
+// COOKIE_SECURE=false when the site is served without HTTPS.
+const secureCookies = process.env.COOKIE_SECURE
+  ? process.env.COOKIE_SECURE === "true"
+  : process.env.NODE_ENV === "production";
+
 const generateTokens = (userId) => {
   const accessToken = jwt.sign({ userId }, process.env.ACCESS_TOKEN_SECRET, {
     expiresIn: "15m",
@@ -30,14 +36,14 @@ const storeRefreshToken = async (userId, refreshToken) => {
 const setCookies = (res, accessToken, refreshToken) => {
   res.cookie("accessToken", accessToken, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: secureCookies,
     sameSite: "strict",
     maxAge: 15 * 60 * 1000,
   });
 
   res.cookie("refreshToken", refreshToken, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: secureCookies,
     sameSite: "strict",
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
@@ -170,8 +176,7 @@ export const refreshToken = async (req, res) => {
 
     res.cookie("accessToken", accessToken, {
       httpOnly: true,
-      // secure: false,
-      secure: process.env.NODE_ENV === "production" ? true : false,
+      secure: secureCookies,
       sameSite: "lax",
       maxAge: 15 * 60 * 1000,
     });
