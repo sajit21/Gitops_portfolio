@@ -279,7 +279,7 @@ jobs:
           COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
           COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
         run: |
-          DIGEST=$(docker inspect --format '{{index .RepoDigests 0}}' "${BACKEND_IMAGE}:${GITHUB_SHA::7}")
+          DIGEST=$(docker inspect --format '{{index .RepoDigests 0}}' "${FRONTEND_IMAGE}:${GITHUB_SHA::7}")
           echo "IMAGE_DIGEST=${DIGEST}" >> "$GITHUB_ENV"
           cosign sign --yes --key env://COSIGN_PRIVATE_KEY "${DIGEST}"
 
