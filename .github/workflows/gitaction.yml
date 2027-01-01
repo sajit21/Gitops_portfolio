@@ -207,6 +207,21 @@ jobs:
         run: |
           docker push "${BACKEND_IMAGE}:latest"
 
+           - name: Install Cosign
+        uses: sigstore/cosign-installer@v4.1.4
+
+      - name: Sign image
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+        run: |
+          DIGEST=$(docker inspect --format '{{index .RepoDigests 0}}' "${BACKEND_IMAGE}:${GITHUB_SHA::7}")
+          echo "IMAGE_DIGEST=${DIGEST}" >> "$GITHUB_ENV"
+          cosign sign --yes --key env://COSIGN_PRIVATE_KEY "${DIGEST}"
+
+      - name: Verify signature
+        run: cosign verify --key cosign.pub "${IMAGE_DIGEST}" 
+
 
   # ===================================================
   # DOCKER FRONTEND
@@ -255,3 +270,18 @@ jobs:
       - name: Push latest tag
         run: |
           docker push "${FRONTEND_IMAGE}:latest"
+
+            - name: Install Cosign
+        uses: sigstore/cosign-installer@v4.1.4
+
+      - name: Sign image
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+        run: |
+          DIGEST=$(docker inspect --format '{{index .RepoDigests 0}}' "${BACKEND_IMAGE}:${GITHUB_SHA::7}")
+          echo "IMAGE_DIGEST=${DIGEST}" >> "$GITHUB_ENV"
+          cosign sign --yes --key env://COSIGN_PRIVATE_KEY "${DIGEST}"
+
+      - name: Verify signature
+        run: cosign verify --key cosign.pub "${IMAGE_DIGEST}"
