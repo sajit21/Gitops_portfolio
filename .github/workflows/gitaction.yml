@@ -207,7 +207,7 @@ jobs:
         run: |
           docker push "${BACKEND_IMAGE}:latest"
 
-           - name: Install Cosign
+      - name: Install Cosign
         uses: sigstore/cosign-installer@v4.1.4
 
       - name: Sign image
