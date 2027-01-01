@@ -13,7 +13,7 @@ const Page = () => {
   const [editingId, setEditingId] = useState(null);
   const [link, setLink] = useState("");
 
-  //prefill form for article page
+  //prefill form for article page;
   const handleEdit = (article) => {
     setEditingId(article.id);
     setTitle(article.title ?? "");
