@@ -267,7 +267,7 @@ jobs:
       - name: Build Frontend Docker Image
         run: |
           docker build \
-            --build-arg NEXT_PUBLIC_API_URL="${{ vars.NEXT_PUBLIC_API_URL || 'http://10.10.10.131:8000' }}" \
+            --build-arg NEXT_PUBLIC_API_URL="${{ vars.NEXT_PUBLIC_API_URL || 'http://10.10.10.131:30800' }}" \
             -f frontend/Dockerfile \
             -t "${FRONTEND_IMAGE}:${GITHUB_REF_NAME}" \
             -t "${FRONTEND_IMAGE}:${GITHUB_SHA::7}" \

@@ -9,7 +9,7 @@ const Page = () => {
   );
   
 
-  //   const { loading, user } = userAuthenticaion();
+  //   const { loading, user } = userAuthenticaion()
   const [name, setName] = useState("");
   const [ email, setEmail ] = useState("");
   const [ password, setPassword ] = useState("");
